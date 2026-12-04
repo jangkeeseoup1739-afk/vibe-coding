@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>cards</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'NanumSquare','NanumBarunGothic','NanumGothic',sans-serif; }
+  .card { width:1200px; min-height:800px; position:relative; overflow:hidden;
+          display:flex; flex-direction:column; justify-content:center;
+          padding:80px 80px 120px; background:#fff; }
+  .card + .card { margin-top:40px; }
+
+  #c1 { background:linear-gradient(145deg,#13332f 0%,#1d4e46 55%,#2a6b5e 100%); color:#fff; }
+  #c1 .tag { display:inline-block; align-self:flex-start; font-size:30px; font-weight:800;
+             letter-spacing:-.5px; color:#13332f; background:#ffd8a8;
+             padding:14px 28px; border-radius:40px; margin-bottom:44px; }
+  #c1 h1 { font-size:92px; font-weight:900; line-height:1.22; letter-spacing:-2.5px; }
+  #c1 h1 em { font-style:normal; color:#ffd8a8; }
+  #c1 .sub { margin-top:40px; font-size:38px; font-weight:600; line-height:1.5;
+             color:#bdd8d1; letter-spacing:-1px; }
+  #c1 .foot { position:absolute; left:80px; bottom:56px; font-size:25px; color:#86aba3; font-weight:600; }
+  #c1 .glow { position:absolute; right:-200px; top:-200px; width:700px; height:700px;
+              border-radius:50%; background:rgba(255,216,168,.12); }
+
+  .head { font-size:31px; font-weight:800; color:#2a6b5e; letter-spacing:-.5px; margin-bottom:18px; }
+  .ttl  { font-size:56px; font-weight:900; color:#122925; letter-spacing:-2px; line-height:1.25; }
+  .rule { width:120px; height:9px; background:#2a6b5e; border-radius:6px; margin:28px 0 38px; }
+  .src  { position:absolute; left:80px; bottom:48px; font-size:23px; color:#94a5a1; font-weight:600; }
+
+  table { width:100%; border-collapse:separate; border-spacing:0; font-size:31px; }
+  th,td { padding:26px 20px; text-align:center; }
+  thead th { background:#122925; color:#fff; font-weight:800; font-size:32px; }
+  thead th:first-child { border-radius:16px 0 0 0; }
+  thead th:last-child  { border-radius:0 16px 0 0; }
+  tbody td { background:#f3f8f6; color:#1f3b36; font-weight:700;
+             border-bottom:4px solid #fff; border-right:4px solid #fff; }
+  tbody td:first-child { background:#dfeeea; font-weight:800; }
+  tbody td:last-child { border-right:none; }
+  tbody td.l { text-align:left; }
+  .note { margin-top:30px; font-size:28px; color:#3f5a55; font-weight:700; line-height:1.5; }
+  .note b { color:#c0632b; }
+
+  .cols { display:flex; gap:34px; }
+  .col { flex:1; border-radius:22px; padding:42px 38px; }
+  .col.good2 { background:#edf6f2; border:4px solid #a9d6c6; }
+  .col.bad2  { background:#fdf0ec; border:4px solid #f0c0ae; }
+  .col h3 { font-size:40px; font-weight:900; letter-spacing:-1px; margin-bottom:30px; }
+  .col.good2 h3 { color:#20705c; }
+  .col.bad2 h3  { color:#c0632b; }
+  .col li { list-style:none; font-size:29px; font-weight:700; color:#182e2a;
+            line-height:1.45; padding-left:44px; position:relative; margin-bottom:24px; }
+  .col li:last-child { margin-bottom:0; }
+  .col.good2 li::before { content:"\2713"; position:absolute; left:0; top:0; color:#2f9e7a; font-weight:900; }
+  .col.bad2 li::before  { content:"\2715"; position:absolute; left:0; top:0; color:#d4703c; font-weight:900; }
+
+  .chk { list-style:none; }
+  .chk li { display:flex; align-items:flex-start; gap:26px; margin-bottom:28px; }
+  .chk li:last-child { margin-bottom:0; }
+  .num { flex:0 0 72px; height:72px; border-radius:20px; background:#2a6b5e; color:#fff;
+         font-size:36px; font-weight:900; display:flex; align-items:center; justify-content:center; }
+  .txt { font-size:34px; font-weight:800; color:#122925; letter-spacing:-1px; line-height:1.35; padding-top:8px; }
+  .txt span { display:block; font-size:28px; font-weight:600; color:#5a716c; margin-top:10px; letter-spacing:-.5px; }
+</style>
+</head>
+<body>
+
+<div class="card" id="c1">
+  <div class="glow"></div>
+  <span class="tag">목은 얼굴보다 피부가 얇습니다</span>
+  <h1>가로목주름<br><em>왜 생기고 어떻게 줄일까</em></h1>
+  <p class="sub">고개 숙이는 습관부터 베개 높이까지,<br>오늘부터 바꿀 수 있는 것들</p>
+  <div class="foot">2026.12 기준 · 생활 관리법 정리</div>
+</div>
+
+<div class="card" id="c2">
+  <div class="head">한눈에 보기 ①</div>
+  <div class="ttl">가로목주름, 원인은 네 가지</div>
+  <div class="rule"></div>
+  <table>
+    <thead>
+      <tr><th>원인</th><th>어떻게 작용하나</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>고개 숙인 자세</td><td class="l">스마트폰을 볼 때마다 같은 자리가<br>반복해서 접힙니다</td></tr>
+      <tr><td>높은 베개</td><td class="l">자는 동안 목이 꺾인 상태로<br>오래 유지됩니다</td></tr>
+      <tr><td>건조함</td><td class="l">목은 피지선이 적어 얼굴보다<br>쉽게 마릅니다</td></tr>
+      <tr><td>자외선</td><td class="l">선크림을 바를 때 목은<br>자주 빠집니다</td></tr>
+    </tbody>
+  </table>
+  <p class="note">목 피부는 얼굴보다 얇습니다.<br>그래서 <b>같은 습관이라도 주름이 더 빨리 자리잡습니다.</b></p>
+  <div class="src">일반적으로 알려진 내용을 정리한 것으로, 개인차가 있습니다</div>
+</div>
+
+<div class="card" id="c3">
+  <div class="head">한눈에 보기 ②</div>
+  <div class="ttl">오늘부터 바꿀 것 · 멈출 것</div>
+  <div class="rule"></div>
+  <div class="cols">
+    <div class="col good2">
+      <h3>바꿀 것</h3>
+      <ul>
+        <li>휴대폰을 눈높이로<br>올려서 보기</li>
+        <li>선크림을 목까지<br>이어 바르기</li>
+        <li>아래에서 위로<br>쓸어올리며 보습</li>
+      </ul>
+    </div>
+    <div class="col bad2">
+      <h3>멈출 것</h3>
+      <ul>
+        <li>높은 베개에<br>턱 당기고 자기</li>
+        <li>목만 쏙 빼놓고<br>얼굴만 관리하기</li>
+        <li>주름을 세게<br>문질러 펴려 하기</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src">이미 깊어진 주름은 생활습관만으로 되돌리기 어렵습니다</div>
+</div>
+
+<div class="card" id="c4">
+  <div class="head">목 크림 고를 때</div>
+  <div class="ttl">이 네 가지를 확인하세요</div>
+  <div class="rule"></div>
+  <ul class="chk">
+    <li><div class="num">1</div><div class="txt">주름개선 기능성 표시가 있는가<span>레티놀 · 아데노신 같은 고시 원료가 들어간 제품인지 봅니다</span></div></li>
+    <li><div class="num">2</div><div class="txt">보습 성분이 충분한가<span>히알루론산 · 세라마이드 등, 목은 마르면 주름이 더 두드러집니다</span></div></li>
+    <li><div class="num">3</div><div class="txt">끈적이지 않고 잘 스며드는가<span>목은 옷깃에 닿는 자리라 흡수가 느리면 결국 안 바르게 됩니다</span></div></li>
+    <li><div class="num">4</div><div class="txt">매일 쓸 만한 용량과 가격인가<span>아껴 바르면 효과가 없습니다. 넉넉히 쓸 수 있어야 합니다</span></div></li>
+  </ul>
+  <div class="src">기능성 표시와 전성분은 판매처 상세페이지에서 직접 확인하세요</div>
+</div>
+
+</body>
+</html>
