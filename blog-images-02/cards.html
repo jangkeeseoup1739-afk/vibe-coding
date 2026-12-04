@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>cards</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'NanumSquare','NanumBarunGothic','NanumGothic',sans-serif; }
+  .card { width:1200px; min-height:800px; position:relative; overflow:hidden;
+          display:flex; flex-direction:column; justify-content:center;
+          padding:80px 80px 120px; background:#fff; }
+  .card + .card { margin-top:40px; }
+
+  /* ---------- 1. cover ---------- */
+  #c1 { background:linear-gradient(145deg,#3a2419 0%,#5b3a28 55%,#7d5138 100%); color:#fff; }
+  #c1 .tag { display:inline-block; align-self:flex-start; font-size:30px; font-weight:800;
+             letter-spacing:-.5px; color:#3a2419; background:#f0c05a;
+             padding:14px 28px; border-radius:40px; margin-bottom:44px; }
+  #c1 h1 { font-size:92px; font-weight:900; line-height:1.22; letter-spacing:-2.5px; }
+  #c1 h1 em { font-style:normal; color:#f0c05a; }
+  #c1 .sub { margin-top:40px; font-size:38px; font-weight:600; line-height:1.5;
+             color:#e3cfbe; letter-spacing:-1px; }
+  #c1 .foot { position:absolute; left:80px; bottom:56px; font-size:25px; color:#b79madd; font-weight:600; }
+  #c1 .foot { color:#b79b85; }
+  #c1 .glow { position:absolute; right:-200px; top:-200px; width:700px; height:700px;
+              border-radius:50%; background:rgba(240,192,90,.13); }
+
+  /* ---------- shared inner cards ---------- */
+  .head { font-size:31px; font-weight:800; color:#9a6b44; letter-spacing:-.5px; margin-bottom:18px; }
+  .ttl  { font-size:56px; font-weight:900; color:#2b1a12; letter-spacing:-2px; line-height:1.25; }
+  .rule { width:120px; height:9px; background:#9a6b44; border-radius:6px; margin:28px 0 38px; }
+  .src  { position:absolute; left:80px; bottom:48px; font-size:23px; color:#a3968c; font-weight:600; }
+
+  /* ---------- 2. table ---------- */
+  table { width:100%; border-collapse:separate; border-spacing:0; font-size:30px; }
+  th,td { padding:24px 18px; text-align:center; }
+  thead th { background:#2b1a12; color:#fff; font-weight:800; font-size:31px; }
+  thead th:first-child { border-radius:16px 0 0 0; }
+  thead th:last-child  { border-radius:0 16px 0 0; }
+  tbody td { background:#faf6f2; color:#36261d; font-weight:700;
+             border-bottom:4px solid #fff; border-right:4px solid #fff; }
+  tbody td:first-child { background:#f0e4d9; font-weight:800; }
+  tbody td:last-child { border-right:none; }
+  .good { color:#2f7a42; font-weight:900; }
+  .bad  { color:#c13b3b; font-weight:900; }
+  .note { margin-top:30px; font-size:28px; color:#5c4staff; font-weight:700; line-height:1.5; }
+  .note { color:#5c463a; }
+  .note b { color:#c13b3b; }
+
+  /* ---------- 3. two columns ---------- */
+  .cols { display:flex; gap:34px; }
+  .col { flex:1; border-radius:22px; padding:42px 38px; }
+  .col.good2 { background:#edf6ee; border:4px solid #b5dcbb; }
+  .col.bad2  { background:#fdeeee; border:4px solid #f0b8b8; }
+  .col h3 { font-size:40px; font-weight:900; letter-spacing:-1px; margin-bottom:30px; }
+  .col.good2 h3 { color:#2f7a42; }
+  .col.bad2 h3  { color:#c13b3b; }
+  .col li { list-style:none; font-size:29px; font-weight:700; color:#2b1a12;
+            line-height:1.45; padding-left:44px; position:relative; margin-bottom:24px; }
+  .col li:last-child { margin-bottom:0; }
+  .col.good2 li::before { content:"\2713"; position:absolute; left:0; top:0; color:#2f9e4f; font-weight:900; }
+  .col.bad2 li::before  { content:"\2715"; position:absolute; left:0; top:0; color:#d64545; font-weight:900; }
+
+  /* ---------- 4. checklist ---------- */
+  .chk { list-style:none; }
+  .chk li { display:flex; align-items:flex-start; gap:26px; margin-bottom:28px; }
+  .chk li:last-child { margin-bottom:0; }
+  .num { flex:0 0 72px; height:72px; border-radius:20px; background:#9a6b44; color:#fff;
+         font-size:36px; font-weight:900; display:flex; align-items:center; justify-content:center; }
+  .txt { font-size:34px; font-weight:800; color:#2b1a12; letter-spacing:-1px; line-height:1.35; padding-top:8px; }
+  .txt span { display:block; font-size:28px; font-weight:600; color:#6d5748; margin-top:10px; letter-spacing:-.5px; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<div class="card" id="c1">
+  <div class="glow"></div>
+  <span class="tag">외출 직전 1~2분</span>
+  <h1>새치커버 스틱<br><em>고르는 기준 4가지</em></h1>
+  <p class="sub">염색은 부담스럽고 흰머리는 신경 쓰일 때,<br>무엇부터 확인해야 할까</p>
+  <div class="foot">2026.12 기준 · 제품 선택 기준 정리</div>
+</div>
+
+<!-- 2 -->
+<div class="card" id="c2">
+  <div class="head">한눈에 보기 ①</div>
+  <div class="ttl">새치커버 스틱 · 염색약 · 새치샴푸</div>
+  <div class="rule"></div>
+  <table>
+    <thead>
+      <tr><th>구분</th><th>커버 스틱</th><th>새치 염색약</th><th>새치 샴푸</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>지속 기간</td><td class="bad">샴푸 전까지</td><td class="good">2~4주</td><td>꾸준히 써야</td></tr>
+      <tr><td>걸리는 시간</td><td class="good">1~2분</td><td class="bad">30~40분</td><td>샴푸 시간</td></tr>
+      <tr><td>두피 자극</td><td class="good">낮은 편</td><td class="bad">있는 편</td><td class="good">낮은 편</td></tr>
+      <tr><td>주로 쓰는 때</td><td>급할 때<br>부분 커버</td><td>전체 커버</td><td>예방 · 관리</td></tr>
+    </tbody>
+  </table>
+  <p class="note">커버 스틱은 <b>모발 표면에 색을 입히는 방식</b>입니다.<br>염색처럼 모발 속 색을 바꾸지 않아 감으면 지워집니다.</p>
+  <div class="src">일반적인 제품 특성을 정리한 내용으로, 제품별 차이가 있을 수 있습니다</div>
+</div>
+
+<!-- 3 -->
+<div class="card" id="c3">
+  <div class="head">한눈에 보기 ②</div>
+  <div class="ttl">나한테 맞는 방법일까?</div>
+  <div class="rule"></div>
+  <div class="cols">
+    <div class="col good2">
+      <h3>잘 맞는 경우</h3>
+      <ul>
+        <li>가르마 · 앞머리만<br>희끗하게 보일 때</li>
+        <li>외출 직전에<br>급하게 가려야 할 때</li>
+        <li>염색 주기를<br>늘리고 싶을 때</li>
+      </ul>
+    </div>
+    <div class="col bad2">
+      <h3>안 맞는 경우</h3>
+      <ul>
+        <li>머리 전체가<br>흰머리일 때</li>
+        <li>비 오는 날 ·<br>땀 많은 날 종일 외출</li>
+        <li>2~3주 유지되는<br>효과를 원할 때</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src">모발 상태와 흰머리 범위에 따라 결과가 달라질 수 있습니다</div>
+</div>
+
+<!-- 4 -->
+<div class="card" id="c4">
+  <div class="head">살 때 확인</div>
+  <div class="ttl">이 네 가지만 보면 됩니다</div>
+  <div class="rule"></div>
+  <ul class="chk">
+    <li><div class="num">1</div><div class="txt">고정(픽싱)이 되는 제품인가<span>옷과 손에 묻어나는지를 가르는 가장 큰 차이입니다</span></div></li>
+    <li><div class="num">2</div><div class="txt">내 머리색과 맞는 색상인가<span>자연갈색 · 흑갈색 · 진갈색, 한 톤 밝게 고르면 자연스럽습니다</span></div></li>
+    <li><div class="num">3</div><div class="txt">마스카라형인가 스틱형인가<span>가르마와 잔머리는 마스카라형, 넓은 면은 스틱형이 편합니다</span></div></li>
+    <li><div class="num">4</div><div class="txt">가방에 넣고 다닐 크기인가<span>덧바를 일이 생기므로 휴대 크기와 내용량을 함께 봅니다</span></div></li>
+  </ul>
+  <div class="src">제품 구매 전 상세페이지에서 색상과 사용법을 확인하세요</div>
+</div>
+
+</body>
+</html>
