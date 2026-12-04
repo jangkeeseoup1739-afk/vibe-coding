@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>cards</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'NanumSquare','NanumBarunGothic','NanumGothic',sans-serif; }
+  .card { width:1200px; min-height:800px; position:relative; overflow:hidden;
+          display:flex; flex-direction:column; justify-content:center;
+          padding:80px 80px 120px; background:#fff; }
+  .card + .card { margin-top:40px; }
+
+  /* ---------- 1. cover ---------- */
+  #c1 { background:linear-gradient(145deg,#0f2338 0%,#1b3a5c 55%,#25527f 100%); color:#fff; }
+  #c1 .tag { display:inline-block; align-self:flex-start; font-size:30px; font-weight:800;
+             letter-spacing:-.5px; color:#0f2338; background:#ffd24d;
+             padding:14px 28px; border-radius:40px; margin-bottom:44px; }
+  #c1 h1 { font-size:92px; font-weight:900; line-height:1.22; letter-spacing:-2.5px; }
+  #c1 h1 em { font-style:normal; color:#ffd24d; }
+  #c1 .sub { margin-top:40px; font-size:38px; font-weight:600; line-height:1.5;
+             color:#c9dcf0; letter-spacing:-1px; }
+  #c1 .foot { position:absolute; left:80px; bottom:56px; font-size:25px; color:#86a6c6; font-weight:600; }
+  #c1 .glow { position:absolute; right:-200px; top:-200px; width:700px; height:700px;
+              border-radius:50%; background:rgba(255,210,77,.12); }
+
+  /* ---------- shared inner cards ---------- */
+  .head { font-size:31px; font-weight:800; color:#2f6fb5; letter-spacing:-.5px; margin-bottom:18px; }
+  .ttl  { font-size:56px; font-weight:900; color:#13263a; letter-spacing:-2px; line-height:1.25; }
+  .rule { width:120px; height:9px; background:#2f6fb5; border-radius:6px; margin:28px 0 38px; }
+  .src  { position:absolute; left:80px; bottom:48px; font-size:23px; color:#92a2b3; font-weight:600; }
+
+  /* ---------- 2. table ---------- */
+  table { width:100%; border-collapse:separate; border-spacing:0; font-size:33px; }
+  th,td { padding:26px 22px; text-align:center; }
+  thead th { background:#13263a; color:#fff; font-weight:800; font-size:33px; }
+  thead th:first-child { border-radius:16px 0 0 0; }
+  thead th:last-child  { border-radius:0 16px 0 0; }
+  tbody td { background:#f3f7fb; color:#23384d; font-weight:700;
+             border-bottom:4px solid #fff; border-right:4px solid #fff; }
+  tbody td:first-child { background:#e3ecf6; font-weight:800; }
+  tbody td:last-child { border-right:none; }
+  .down { color:#d64545; font-weight:900; }
+  .keep { color:#5c6f82; font-weight:700; }
+  .note { margin-top:30px; font-size:28px; color:#4c6076; font-weight:700; line-height:1.5; }
+  .note b { color:#d64545; }
+
+  /* ---------- 3. two columns ---------- */
+  .cols { display:flex; gap:34px; }
+  .col { flex:1; border-radius:22px; padding:42px 38px; }
+  .col.bad  { background:#fdeeee; border:4px solid #f0b8b8; }
+  .col.good { background:#edf6ee; border:4px solid #b5dcbb; }
+  .col h3 { font-size:40px; font-weight:900; letter-spacing:-1px; margin-bottom:30px; }
+  .col.bad h3  { color:#c13b3b; }
+  .col.good h3 { color:#2f7a42; }
+  .col li { list-style:none; font-size:29px; font-weight:700; color:#26384a;
+            line-height:1.45; padding-left:44px; position:relative; margin-bottom:24px; }
+  .col li:last-child { margin-bottom:0; }
+  .col.bad li::before  { content:"✕"; position:absolute; left:0; top:0; color:#d64545; font-weight:900; }
+  .col.good li::before { content:"✓"; position:absolute; left:0; top:0; color:#2f9e4f; font-weight:900; }
+
+  /* ---------- 4. checklist ---------- */
+  .chk { list-style:none; }
+  .chk li { display:flex; align-items:flex-start; gap:26px; margin-bottom:28px; }
+  .chk li:last-child { margin-bottom:0; }
+  .num { flex:0 0 72px; height:72px; border-radius:20px; background:#2f6fb5; color:#fff;
+         font-size:36px; font-weight:900; display:flex; align-items:center; justify-content:center; }
+  .txt { font-size:34px; font-weight:800; color:#17293c; letter-spacing:-1px; line-height:1.35; padding-top:8px; }
+  .txt span { display:block; font-size:28px; font-weight:600; color:#5f7489; margin-top:10px; letter-spacing:-.5px; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<div class="card" id="c1">
+  <div class="glow"></div>
+  <span class="tag">2027년 1월 1일 시행 예정</span>
+  <h1>비거주 1주택자<br><em>전세대출 제한</em></h1>
+  <p class="sub">수도권·규제지역 아파트 한 채,<br>한 번도 살지 않았다면 확인하세요</p>
+  <div class="foot">자료 : 금융위원회 가계부채 관리 방안 · 2026.12 기준</div>
+</div>
+
+<!-- 2 -->
+<div class="card" id="c2">
+  <div class="head">한눈에 보기 ①</div>
+  <div class="ttl">1주택자 전세대출 보증비율 변화</div>
+  <div class="rule"></div>
+  <table>
+    <thead>
+      <tr><th>구분</th><th>현행</th><th>2027년</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1주택자<br>(수도권·규제지역)</td><td>80%</td><td class="down">70%</td></tr>
+      <tr><td>1주택자<br>(그 외 지역)</td><td>90%</td><td class="down">80%</td></tr>
+      <tr><td>무주택자</td><td>80% / 90%</td><td class="keep">현행 유지</td></tr>
+    </tbody>
+  </table>
+  <p class="note">보증비율은 <b>보증기관이 대신 갚아주는 비율</b>입니다.<br>전세보증금의 70%를 빌려준다는 뜻이 아닙니다.</p>
+  <div class="src">자료 : 금융위원회 발표 내용 정리 · 세부 기준은 보증기관 내규에 따라 달라질 수 있음</div>
+</div>
+
+<!-- 3 -->
+<div class="card" id="c3">
+  <div class="head">한눈에 보기 ②</div>
+  <div class="ttl">내가 제한 대상일까?</div>
+  <div class="rule"></div>
+  <div class="cols">
+    <div class="col bad">
+      <h3>제한 대상</h3>
+      <ul>
+        <li>수도권·규제지역<br>아파트 1채 보유</li>
+        <li>본인과 배우자 모두<br>거주 이력 없음</li>
+        <li>그 집을 남에게<br>임대 중</li>
+      </ul>
+    </div>
+    <div class="col good">
+      <h3>대상이 아닌 경우</h3>
+      <ul>
+        <li>본인 또는 배우자의<br>거주 이력 있음</li>
+        <li>빌라·단독 등<br>비아파트 보유</li>
+        <li>무주택자</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src">자료 : 금융위원회 발표 내용 정리 · 예외 인정 범위는 보증기관 내규 개정 후 확정</div>
+</div>
+
+<!-- 4 -->
+<div class="card" id="c4">
+  <div class="head">시행 전 체크리스트</div>
+  <div class="ttl">지금 확인할 네 가지</div>
+  <div class="rule"></div>
+  <ul class="chk">
+    <li><div class="num">1</div><div class="txt">보유 아파트의 거주 이력<span>본인·배우자의 주민등록 전입 기록을 확인</span></div></li>
+    <li><div class="num">2</div><div class="txt">전세대출 만기일<span>2027년 이후 연장 시점이라면 미리 상담</span></div></li>
+    <li><div class="num">3</div><div class="txt">보유 주택의 지역과 유형<span>수도권·규제지역인지, 아파트인지 확인</span></div></li>
+    <li><div class="num">4</div><div class="txt">보증기관 공지<span>HF·HUG·SGI의 확정 기준을 시행 전 재확인</span></div></li>
+  </ul>
+  <div class="src">자료 : 금융위원회 발표 내용 정리 · 2026년 12월 4일 기준</div>
+</div>
+
+</body>
+</html>
