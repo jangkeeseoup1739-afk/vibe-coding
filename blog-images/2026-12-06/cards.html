@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>cards</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'NanumSquare','NanumBarunGothic','NanumGothic',sans-serif; }
+  .card { width:1200px; min-height:800px; position:relative; overflow:hidden;
+          display:flex; flex-direction:column; justify-content:center;
+          padding:80px 80px 120px; background:#fff; }
+  .card + .card { margin-top:40px; }
+
+  /* ---------- 1. cover ---------- */
+  #c1 { background:linear-gradient(145deg,#0f2338 0%,#1b3a5c 55%,#25527f 100%); color:#fff; }
+  #c1 .tag { display:inline-block; align-self:flex-start; font-size:30px; font-weight:800;
+             letter-spacing:-.5px; color:#0f2338; background:#ffd24d;
+             padding:14px 28px; border-radius:40px; margin-bottom:44px; }
+  #c1 h1 { font-size:92px; font-weight:900; line-height:1.22; letter-spacing:-2.5px; }
+  #c1 h1 em { font-style:normal; color:#ffd24d; }
+  #c1 .sub { margin-top:40px; font-size:38px; font-weight:600; line-height:1.5;
+             color:#c9dcf0; letter-spacing:-1px; }
+  #c1 .foot { position:absolute; left:80px; bottom:56px; font-size:25px; color:#86a6c6; font-weight:600; }
+  #c1 .glow { position:absolute; right:-200px; top:-200px; width:700px; height:700px;
+              border-radius:50%; background:rgba(255,210,77,.12); }
+
+  /* ---------- shared inner cards ---------- */
+  .head { font-size:31px; font-weight:800; color:#2f6fb5; letter-spacing:-.5px; margin-bottom:18px; }
+  .ttl  { font-size:56px; font-weight:900; color:#13263a; letter-spacing:-2px; line-height:1.25; }
+  .rule { width:120px; height:9px; background:#2f6fb5; border-radius:6px; margin:28px 0 38px; }
+  .src  { position:absolute; left:80px; bottom:48px; font-size:23px; color:#92a2b3; font-weight:600; }
+
+  /* ---------- 2. table ---------- */
+  table { width:100%; border-collapse:separate; border-spacing:0; font-size:33px; }
+  th,td { padding:26px 22px; text-align:center; }
+  thead th { background:#13263a; color:#fff; font-weight:800; font-size:33px; }
+  thead th:first-child { border-radius:16px 0 0 0; }
+  thead th:last-child  { border-radius:0 16px 0 0; }
+  tbody td { background:#f3f7fb; color:#23384d; font-weight:700;
+             border-bottom:4px solid #fff; border-right:4px solid #fff; }
+  tbody td:first-child { background:#e3ecf6; font-weight:800; }
+  tbody td:last-child { border-right:none; }
+  .down { color:#d64545; font-weight:900; }
+  .keep { color:#5c6f82; font-weight:700; }
+  .note { margin-top:30px; font-size:28px; color:#4c6076; font-weight:700; line-height:1.5; }
+  .note b { color:#d64545; }
+
+  /* ---------- 3. two columns ---------- */
+  .cols { display:flex; gap:34px; }
+  .col { flex:1; border-radius:22px; padding:42px 38px; }
+  .col.bad  { background:#fdeeee; border:4px solid #f0b8b8; }
+  .col.good { background:#edf6ee; border:4px solid #b5dcbb; }
+  .col h3 { font-size:40px; font-weight:900; letter-spacing:-1px; margin-bottom:30px; }
+  .col.bad h3  { color:#c13b3b; }
+  .col.good h3 { color:#2f7a42; }
+  .col li { list-style:none; font-size:29px; font-weight:700; color:#26384a;
+            line-height:1.45; padding-left:44px; position:relative; margin-bottom:24px; }
+  .col li:last-child { margin-bottom:0; }
+  .col.bad li::before  { content:"✕"; position:absolute; left:0; top:0; color:#d64545; font-weight:900; }
+  .col.good li::before { content:"✓"; position:absolute; left:0; top:0; color:#2f9e4f; font-weight:900; }
+
+  /* ---------- 4. checklist ---------- */
+  .chk { list-style:none; }
+  .chk li { display:flex; align-items:flex-start; gap:26px; margin-bottom:28px; }
+  .chk li:last-child { margin-bottom:0; }
+  .num { flex:0 0 72px; height:72px; border-radius:20px; background:#2f6fb5; color:#fff;
+         font-size:36px; font-weight:900; display:flex; align-items:center; justify-content:center; }
+  .txt { font-size:34px; font-weight:800; color:#17293c; letter-spacing:-1px; line-height:1.35; padding-top:8px; }
+  .txt span { display:block; font-size:28px; font-weight:600; color:#5f7489; margin-top:10px; letter-spacing:-.5px; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<div class="card" id="c1">
+  <div class="glow"></div>
+  <span class="tag">2027년 1월 시행 예정</span>
+  <h1>DSR 소득 산정<br><em>이렇게 바뀝니다</em></h1>
+  <p class="sub">연봉이 많이 오르면<br>대출 한도는 오히려 줄어듭니다</p>
+  <div class="foot">자료 : 금융위원회 8·13 대책 · 2026.12 기준</div>
+</div>
+
+<!-- 2 -->
+<div class="card" id="c2">
+  <div class="head">한눈에 보기 &#9312;</div>
+  <div class="ttl">소득이 얼마나 올랐냐에 따라 다릅니다</div>
+  <div class="rule"></div>
+  <table>
+    <thead>
+      <tr><th>내 소득 상승률</th><th>현행</th><th>2027년</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>20% 이하</td><td>최근 1년</td><td class="keep">최근 1년 (그대로)</td></tr>
+      <tr><td>20% 초과</td><td>최근 1년</td><td class="down">최근 2년 평균</td></tr>
+      <tr><td>30% 초과</td><td>최근 1년</td><td class="down">최근 3년 평균</td></tr>
+      <tr><td>소득이 줄었을 때</td><td>최근 1년</td><td class="keep">최근 1년 (그대로)</td></tr>
+    </tbody>
+  </table>
+  <p class="note">소득이 <b>갑자기 뛴 사람만</b> 평균을 씁니다.<br>소득이 줄면 지금처럼 최근 1년 소득을 봅니다.</p>
+  <div class="src">자료 : 금융위원회 발표 내용 정리 · 세부 기준은 시행세칙에 따라 달라질 수 있음</div>
+</div>
+
+<!-- 3 -->
+<div class="card" id="c3">
+  <div class="head">한눈에 보기 &#9313;</div>
+  <div class="ttl">연봉 1억 &rarr; 1억 5천만 원이라면</div>
+  <div class="rule"></div>
+  <table>
+    <thead>
+      <tr><th>구분</th><th>DSR에 반영되는 소득</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>재작년 / 작년</td><td>각 1억 원</td></tr>
+      <tr><td>올해</td><td>1억 5,000만 원</td></tr>
+      <tr><td>현행 기준</td><td>1억 5,000만 원</td></tr>
+      <tr><td>2027년 기준 (3년 평균)</td><td class="down">약 1억 1,667만 원</td></tr>
+    </tbody>
+  </table>
+  <p class="note">소득상승률이 50%라 <b>3년 평균</b>이 적용됩니다.<br>반영 소득이 줄어든 만큼 빌릴 수 있는 돈도 줄어듭니다.</p>
+  <div class="src">자료 : 금융위원회 발표 내용을 바탕으로 한 예시 · 실제 한도는 금리와 만기에 따라 달라짐</div>
+</div>
+
+<!-- 4 -->
+<div class="card" id="c4">
+  <div class="head">시행 전 체크리스트</div>
+  <div class="ttl">지금 확인할 네 가지</div>
+  <div class="rule"></div>
+  <ul class="chk">
+    <li><div class="num">1</div><div class="txt">올해 소득이 작년보다 얼마나 올랐나<span>20%를 넘었는지가 갈림길입니다</span></div></li>
+    <li><div class="num">2</div><div class="txt">성과급·상여금이 많은 해인가<span>일시적으로 뛴 소득은 평균으로 눌립니다</span></div></li>
+    <li><div class="num">3</div><div class="txt">대출 실행 예정일<span>2026년 안이라면 현행 기준이 적용됩니다</span></div></li>
+    <li><div class="num">4</div><div class="txt">은행에 한도 재확인<span>시행세칙이 나온 뒤 숫자가 바뀔 수 있습니다</span></div></li>
+  </ul>
+  <div class="src">자료 : 금융위원회 발표 내용 정리 · 2026년 12월 6일 기준</div>
+</div>
+
+</body>
+</html>
