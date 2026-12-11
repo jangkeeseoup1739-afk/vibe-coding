@@ -59,24 +59,57 @@ GRADES = [
     (float("inf"), "포화", "레드오션입니다. 다른 키워드를 추천합니다."),
 ]
 
+# 실측으로 확인된 임계값
+VOLUME_FLOOR = 20        # 검색광고 API 의 최소 표시값. 이 값이면 사실상 '검색 안 됨'
+VOLUME_MIN = 100         # 이 아래면 1위를 해도 유입이 없다
+DOC_WALL = 100_000       # 문서가 이만큼이면 비율과 무관하게 뚫기 어렵다
+DOC_HEAVY = 20_000       # 상위 블로그들이 이미 자리를 잡은 수준
+
 
 def judge(stat: KeywordStat) -> KeywordStat:
-    if not stat.monthly_total:
-        stat.grade, stat.reason = "미측정", "월검색량을 못 가져왔습니다."
+    """등급 판정.
+
+    비율(문서수/검색량)만 보면 안 된다. 실측해 보니 '위반건축물 양성화'처럼
+    비율은 0.24로 좋아도 문서가 2만 개가 넘으면 뚫기 어렵다.
+    그래서 절대 문서수도 함께 본다.
+    """
+    v, d = stat.monthly_total, stat.doc_count
+
+    if v is None:
+        stat.grade, stat.reason = "미측정", "월검색량을 못 가져왔습니다. 철자가 다를 수 있습니다."
         return stat
-    if stat.monthly_total < 100:
+
+    if v <= VOLUME_FLOOR:
         stat.grade = "검색없음"
-        stat.reason = f"월 {stat.monthly_total}회. 써도 유입이 거의 없습니다."
+        stat.reason = (f"월 {v}회로 최소 표시값 수준입니다. "
+                       "1위를 해도 들어올 사람이 없습니다.")
         return stat
-    if stat.doc_count is None:
-        stat.grade, stat.reason = "검색량만", f"월 {stat.monthly_total:,}회. 경쟁도 미측정."
+    if v < VOLUME_MIN:
+        stat.grade = "검색없음"
+        stat.reason = f"월 {v}회. 써도 유입이 거의 없습니다."
         return stat
-    stat.competition = round(stat.doc_count / max(stat.monthly_total, 1), 3)
+
+    if d is None:
+        stat.grade, stat.reason = "검색량만", f"월 {v:,}회. 경쟁도는 측정하지 못했습니다."
+        return stat
+
+    stat.competition = round(d / max(v, 1), 3)
+    base = f"월 {v:,}회 / 문서 {d:,}개 (경쟁도 {stat.competition})"
+
+    # 절대 문서수 우선 판정
+    if d >= DOC_WALL:
+        stat.grade = "벽"
+        stat.reason = f"{base} · 문서가 10만 개를 넘습니다. 비율과 상관없이 뚫기 어렵습니다."
+        return stat
+    if d >= DOC_HEAVY and stat.competition >= 2.0:
+        stat.grade = "어려움"
+        stat.reason = f"{base} · 문서가 2만 개를 넘습니다. 세부 키워드로 쪼개세요."
+        return stat
+
     for limit, grade, reason in GRADES:
         if stat.competition < limit:
             stat.grade = grade
-            stat.reason = (f"월 {stat.monthly_total:,}회 / 문서 {stat.doc_count:,}개 "
-                           f"(경쟁도 {stat.competition}) · {reason}")
+            stat.reason = f"{base} · {reason}"
             break
     return stat
 
@@ -234,7 +267,7 @@ def analyze(keywords: list[str], secrets) -> list[KeywordStat]:
 # ──────────────────────────────────────────────────────────────
 # 주제 선정
 # ──────────────────────────────────────────────────────────────
-WRITABLE = {"최고", "좋음", "보통", "검색량만"}
+WRITABLE = {"최고", "좋음", "보통", "검색량만"}   # 벽/포화/어려움/검색없음 은 제외
 
 
 def read_written_topics(path: Path) -> list[str]:
