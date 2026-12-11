@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>발행 전 검수 · {{ title }}</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+ *{margin:0;padding:0;box-sizing:border-box}
+ body{font-family:'Noto Sans KR',sans-serif;background:#eef2f6;color:#1c2b3a;line-height:1.7}
+ .wrap{max-width:860px;margin:0 auto;padding:28px 18px 80px}
+ .bar{background:#13263a;color:#fff;border-radius:16px;padding:22px 26px;margin-bottom:22px}
+ .bar h1{font-size:21px;font-weight:900;letter-spacing:-.5px}
+ .bar p{font-size:14px;color:#9fb6cc;margin-top:6px}
+ .grid{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+ .chip{background:rgba(255,255,255,.1);border-radius:9px;padding:8px 13px;font-size:13px;font-weight:700}
+ .chip b{color:#ffd24d}
+ .box{background:#fff;border-radius:16px;padding:26px 28px;margin-bottom:18px;box-shadow:0 1px 3px rgba(20,40,60,.07)}
+ .box h2{font-size:15px;font-weight:900;color:#2f6fb5;margin-bottom:14px;letter-spacing:-.3px}
+ .warn{background:#fff6e5;border-left:5px solid #f0a92a}
+ .warn li{font-size:14px;font-weight:600;color:#7a4e06;margin-left:18px;margin-bottom:6px}
+ .ok{background:#edf6ee;border-left:5px solid #3f9e57;font-size:14px;font-weight:700;color:#256137}
+ .post h3{font-size:25px;font-weight:900;letter-spacing:-.8px;margin-bottom:6px;line-height:1.35}
+ .meta{font-size:13px;color:#7b8c9d;font-weight:600;margin-bottom:22px}
+ .sec{border-top:1px solid #e6edf3;padding-top:20px;margin-top:20px}
+ .sec:first-of-type{border-top:0;margin-top:0}
+ .sec h4{font-size:18px;font-weight:900;color:#13263a;margin-bottom:12px;letter-spacing:-.5px}
+ .sec p{font-size:15.5px;margin-bottom:12px;white-space:pre-wrap}
+  .post img{width:100%;border-radius:12px;margin:8px 0 16px;border:1px solid #e3eaf1}
+ .tags{margin-top:22px}
+ .tags span{display:inline-block;background:#eaf1f8;color:#2f6fb5;border-radius:20px;
+            padding:5px 13px;font-size:13px;font-weight:700;margin:0 6px 7px 0}
+ .chk li{font-size:14.5px;font-weight:600;margin-left:20px;margin-bottom:8px}
+ .cmd{background:#13263a;color:#9ff0c0;border-radius:12px;padding:16px 18px;
+      font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;overflow-x:auto;margin-top:8px}
+ .cmd b{color:#ffd24d;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="bar">
+    <h1>발행 전 최종 검수</h1>
+    <p>{{ blog_name }} · 실행 {{ run_id }}</p>
+    <div class="grid">
+      <div class="chip">본문 <b>{{ stats.body_chars }}</b>자</div>
+      <div class="chip">섹션 <b>{{ stats.sections }}</b>개</div>
+      <div class="chip">이미지 <b>{{ stats.images }}</b>장</div>
+      <div class="chip">태그 <b>{{ stats.tags }}</b>개</div>
+      <div class="chip">카테고리 <b>{{ category }}</b></div>
+      <div class="chip">공개 <b>{{ open_type }}</b></div>
+    </div>
+  </div>
+
+  {% if problems %}
+  <div class="box warn">
+    <h2>⛔ 발행을 막는 문제 — 고쳐야 나갑니다</h2>
+    <ul>{% for p in problems %}<li>{{ p }}</li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+
+  {% if warnings %}
+  <div class="box warn">
+    <h2>⚠️ 확인이 필요한 부분</h2>
+    <ul>{% for w in warnings %}<li>{{ w }}</li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+
+  {% if not problems and not warnings %}
+  <div class="box ok">✅ 자동 점검에서 걸린 항목이 없습니다. 내용만 확인해 주세요.</div>
+  {% endif %}
+
+  <div class="box post">
+    <h3>{{ title }}</h3>
+    <div class="meta">{{ summary }}</div>
+    {% if cover %}<img src="images/{{ cover }}" alt="표지">{% endif %}
+    {% for s in sections %}
+    <div class="sec">
+      <h4>{{ s.heading }}</h4>
+      {% for img in s.images %}<img src="images/{{ img }}" alt="{{ s.heading }}">{% endfor %}
+      {% for para in s.paragraphs %}<p>{{ para }}</p>{% endfor %}
+    </div>
+    {% endfor %}
+    <div class="tags">{% for t in tags %}<span>#{{ t }}</span>{% endfor %}</div>
+  </div>
+
+  <div class="box">
+    <h2>사람이 봐야 하는 것 — 자동 점검이 못 하는 부분</h2>
+    <ul class="chk">
+      <li>숫자·날짜·세율이 공식 발표와 맞는지 (가장 중요합니다)</li>
+      <li>시행일과 적용 대상이 정확한지</li>
+      <li>단정적 표현이나 투자 권유로 읽히는 문장이 없는지</li>
+      <li>이미지 표가 본문 설명과 어긋나지 않는지</li>
+      <li>제목이 낚시처럼 보이지 않는지</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h2>확인했다면</h2>
+    <div class="cmd">
+      승인하고 발행 &nbsp;→&nbsp; <b>blogmaster approve --run {{ run_id }}</b><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>blogmaster publish --run {{ run_id }}</b><br>
+      고칠 곳이 있으면 &nbsp;→&nbsp; <b>blogmaster reject --run {{ run_id }} --reason "이유"</b>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

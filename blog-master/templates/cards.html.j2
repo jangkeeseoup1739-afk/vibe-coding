@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>cards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'NanumSquare','NanumBarunGothic','Noto Sans KR','NanumGothic',sans-serif;
+         -webkit-font-smoothing:antialiased; }
+  .card { width:1200px; min-height:800px; position:relative; overflow:hidden;
+          display:flex; flex-direction:column; justify-content:center;
+          padding:80px 80px 120px; background:#fff; }
+
+  /* ---------- cover ---------- */
+  .cover { background:linear-gradient(145deg,#0f2338 0%,#1b3a5c 55%,#25527f 100%); color:#fff; }
+  .cover .tag { display:inline-block; align-self:flex-start; font-size:30px; font-weight:800;
+             letter-spacing:-.5px; color:#0f2338; background:#ffd24d;
+             padding:14px 28px; border-radius:40px; margin-bottom:44px; }
+  .cover h1 { font-size:92px; font-weight:900; line-height:1.22; letter-spacing:-2.5px; }
+  .cover h1 em { font-style:normal; color:#ffd24d; }
+  .cover .sub { margin-top:40px; font-size:38px; font-weight:600; line-height:1.5;
+             color:#c9dcf0; letter-spacing:-1px; }
+  .cover .foot { position:absolute; left:80px; bottom:56px; font-size:25px; color:#86a6c6; font-weight:600; }
+  .cover .glow { position:absolute; right:-200px; top:-200px; width:700px; height:700px;
+              border-radius:50%; background:rgba(255,210,77,.12); }
+
+  /* ---------- shared ---------- */
+  .head { font-size:31px; font-weight:800; color:#2f6fb5; letter-spacing:-.5px; margin-bottom:18px; }
+  .ttl  { font-size:56px; font-weight:900; color:#13263a; letter-spacing:-2px; line-height:1.25; }
+  .rule { width:120px; height:9px; background:#2f6fb5; border-radius:6px; margin:28px 0 38px; }
+  .src  { position:absolute; left:80px; bottom:48px; font-size:23px; color:#92a2b3; font-weight:600; }
+
+  /* ---------- table ---------- */
+  table { width:100%; border-collapse:separate; border-spacing:0; font-size:33px; }
+  th,td { padding:26px 22px; text-align:center; }
+  thead th { background:#13263a; color:#fff; font-weight:800; font-size:33px; }
+  thead th:first-child { border-radius:16px 0 0 0; }
+  thead th:last-child  { border-radius:0 16px 0 0; }
+  tbody td { background:#f3f7fb; color:#23384d; font-weight:700;
+             border-bottom:4px solid #fff; border-right:4px solid #fff; }
+  tbody td:first-child { background:#e3ecf6; font-weight:800; }
+  tbody td:last-child { border-right:none; }
+  .note { margin-top:30px; font-size:28px; color:#4c6076; font-weight:700; line-height:1.5; }
+
+  /* ---------- compare ---------- */
+  .cols { display:flex; gap:34px; }
+  .col { flex:1; border-radius:22px; padding:42px 38px; }
+  .col.bad  { background:#fdeeee; border:4px solid #f0b8b8; }
+  .col.good { background:#edf6ee; border:4px solid #b5dcbb; }
+  .col h3 { font-size:40px; font-weight:900; letter-spacing:-1px; margin-bottom:30px; }
+  .col.bad h3  { color:#c13b3b; }
+  .col.good h3 { color:#2f7a42; }
+  .col li { list-style:none; font-size:29px; font-weight:700; color:#26384a;
+            line-height:1.45; padding-left:44px; position:relative; margin-bottom:24px; }
+  .col li:last-child { margin-bottom:0; }
+  .col.bad li::before  { content:"✕"; position:absolute; left:0; top:0; color:#d64545; font-weight:900; }
+  .col.good li::before { content:"✓"; position:absolute; left:0; top:0; color:#2f9e4f; font-weight:900; }
+
+  /* ---------- checklist ---------- */
+  .chk { list-style:none; }
+  .chk li { display:flex; align-items:flex-start; gap:26px; margin-bottom:28px; }
+  .chk li:last-child { margin-bottom:0; }
+  .num { flex:0 0 72px; height:72px; border-radius:20px; background:#2f6fb5; color:#fff;
+         font-size:36px; font-weight:900; display:flex; align-items:center; justify-content:center; }
+  .txt { font-size:34px; font-weight:800; color:#17293c; letter-spacing:-1px; line-height:1.35; padding-top:8px; }
+  .txt span { display:block; font-size:28px; font-weight:600; color:#5f7489; margin-top:10px; letter-spacing:-.5px; }
+
+  /* ---------- stat ---------- */
+  .stat { align-items:center; justify-content:center; text-align:center; }
+  .stat .label { font-size:38px; font-weight:800; color:#2f6fb5; margin-bottom:34px; letter-spacing:-1px; }
+  .stat .value { font-size:190px; font-weight:900; color:#13263a; letter-spacing:-8px; line-height:1; }
+  .stat .value small { font-size:70px; font-weight:800; color:#2f6fb5; letter-spacing:-2px; }
+  .stat .caption { margin-top:40px; font-size:34px; font-weight:700; color:#4c6076; line-height:1.5; }
+</style>
+</head>
+<body>
+{% for c in cards %}
+  {% if c.type == 'cover' %}
+  <div class="card cover" id="{{ c.id }}">
+    <div class="glow"></div>
+    {% if c.data.tag %}<span class="tag">{{ c.data.tag }}</span>{% endif %}
+    <h1>{{ c.data.title }}{% if c.data.title_accent %}<br><em>{{ c.data.title_accent }}</em>{% endif %}</h1>
+    {% if c.data.sub %}<p class="sub">{{ c.data.sub | replace('\n','<br>') | safe }}</p>{% endif %}
+    {% if c.data.source %}<div class="foot">{{ c.data.source }}</div>{% endif %}
+  </div>
+
+  {% elif c.type == 'table' %}
+  <div class="card" id="{{ c.id }}">
+    {% if c.data.title %}<div class="head">{{ c.heading }}</div>{% endif %}
+    <div class="ttl">{{ c.data.title or c.heading }}</div>
+    <div class="rule"></div>
+    <table>
+      <thead><tr>{% for h in c.data.headers %}<th>{{ h }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for row in c.data.rows %}<tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+    </table>
+    {% if c.data.note %}<p class="note">{{ c.data.note }}</p>{% endif %}
+    {% if c.data.source %}<div class="src">{{ c.data.source }}</div>{% endif %}
+  </div>
+
+  {% elif c.type == 'compare' %}
+  <div class="card" id="{{ c.id }}">
+    {% if c.data.title %}<div class="head">{{ c.heading }}</div>{% endif %}
+    <div class="ttl">{{ c.data.title or c.heading }}</div>
+    <div class="rule"></div>
+    <div class="cols">
+      <div class="col bad">
+        <h3>{{ c.data.bad_title or '이러면 손해' }}</h3>
+        <ul>{% for i in c.data.bad %}<li>{{ i }}</li>{% endfor %}</ul>
+      </div>
+      <div class="col good">
+        <h3>{{ c.data.good_title or '이렇게 하세요' }}</h3>
+        <ul>{% for i in c.data.good %}<li>{{ i }}</li>{% endfor %}</ul>
+      </div>
+    </div>
+    {% if c.data.source %}<div class="src">{{ c.data.source }}</div>{% endif %}
+  </div>
+
+  {% elif c.type == 'checklist' %}
+  <div class="card" id="{{ c.id }}">
+    {% if c.data.title %}<div class="head">{{ c.heading }}</div>{% endif %}
+    <div class="ttl">{{ c.data.title or c.heading or '실수요자 체크리스트' }}</div>
+    <div class="rule"></div>
+    <ul class="chk">
+      {% for it in c.data['items'] %}
+      <li><div class="num">{{ loop.index }}</div>
+          <div class="txt">{{ it.text }}{% if it.desc %}<span>{{ it.desc }}</span>{% endif %}</div></li>
+      {% endfor %}
+    </ul>
+    {% if c.data.source %}<div class="src">{{ c.data.source }}</div>{% endif %}
+  </div>
+
+  {% elif c.type == 'stat' %}
+  <div class="card stat" id="{{ c.id }}">
+    <div class="label">{{ c.data.label or c.heading }}</div>
+    <div class="value">{{ c.data.value }}{% if c.data.unit %}<small>{{ c.data.unit }}</small>{% endif %}</div>
+    {% if c.data.caption %}<div class="caption">{{ c.data.caption }}</div>{% endif %}
+    {% if c.data.source %}<div class="src">{{ c.data.source }}</div>{% endif %}
+  </div>
+  {% endif %}
+{% endfor %}
+</body>
+</html>

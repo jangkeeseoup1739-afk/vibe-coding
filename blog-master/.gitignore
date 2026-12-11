@@ -1,0 +1,14 @@
+# 비밀값은 절대 커밋하지 않습니다
+.env
+*.env
+!.env.example
+
+# 실행 산출물 / 이력
+runs/*
+!runs/.gitkeep
+data/history.db
+data/history.db-journal
+__pycache__/
+*.pyc
+.venv/
+venv/

@@ -1,0 +1,7 @@
+# BLOG MASTER 실행에 필요한 패키지
+openai>=1.40,<4
+requests>=2.31
+python-dotenv>=1.0
+Jinja2>=3.1
+Pillow>=10.0
+playwright>=1.44        # 정보카드 이미지(HTML -> JPG) 생성용
